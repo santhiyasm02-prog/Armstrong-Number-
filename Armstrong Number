@@ -1,0 +1,28 @@
+public class ArmstrongCheck {
+
+    // Method to check if a number is an Armstrong number
+    public static boolean isArmstrong(int number) {
+        int originalNumber = number;
+        int result = 0;
+        int digits = String.valueOf(number).length();
+
+        while (number != 0) {
+            int remainder = number % 10;
+            result += Math.pow(remainder, digits);
+            number /= 10;
+        }
+
+        return result == originalNumber;
+    }
+
+    // Example usage
+    public static void main(String[] args) {
+        int num = 153;
+
+        if (isArmstrong(num)) {
+            System.out.println(num + " is an Armstrong number.");
+        } else {
+            System.out.println(num + " is not an Armstrong number.");
+        }
+    }
+}
